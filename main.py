@@ -302,14 +302,13 @@ def skipPrerelease(release):
     markers = [
         "nightly",
         "develop",
-        "rc",
         "alpha",
         "beta",
         "snapshot",
         "testing",
     ]
-
-    return any(marker in release for marker in markers)
+    
+    return any(marker in release for marker in markers) or bool(re.search(r"(?<![A-Za-z])rc(?![A-Za-z])", release))
 
 
 # Returns either a date object or none.
